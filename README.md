@@ -8,13 +8,13 @@ The project delivers a complete end-to-end ML lifecycle — from synthetic data 
 
 ## Live Dashboard Preview
 
-![Dashboard Manual Input](screenshots/step_9_9_1-website_dashboard.png)
+![Dashboard Manual Input](screenshots/step%209%209.1-website%20dashboard.png)
 
-![Batch Upload with Predictions](screenshots/9_3_upload_dashboard.png)
+![Risk Analytics Bar Chart](screenshots/sample%204%20newplot.png)
 
-![Predicted Risk Levels](screenshots/9_5_upload_risk_level.png)
+![Predicted Risk Levels](screenshots/sample%204%20valid%20manual.png)
 
-![Risk Analytics Bar Chart](screenshots/9_6_risk_analysis_bar_graph_.png)
+![Prediction Download](screenshots/sample%204%20prediction%20download.png)
 
 ---
 
@@ -47,17 +47,15 @@ Confusion Matrix:
  [ 0  4  5]]
 ```
 
-The model performs particularly well in identifying Medium-risk users. Performance on High-risk users is comparatively lower due to class imbalance and overlapping feature patterns. Some High-risk cases are misclassified as Medium, suggesting the need for improved sensitivity in detecting critical insider threats.
+The model performs particularly well in identifying Medium-risk users. Performance on High-risk users is comparatively lower due to class imbalance and overlapping feature patterns.
 
-**Key result:** 100% precision on High-risk classifications — every user flagged as High risk was a true positive, with zero false positives in that category.
+**Key result:** 100% precision on High-risk classifications — every user flagged as High risk was a true positive with zero false positives in that category.
 
 ---
 
 ## Feature Importance
 
-The Random Forest model identified Failed Logins as the strongest predictor of insider threat behaviour — consistent with real-world security research.
-
-![Feature Importance Chart](screenshots/step_6_feature_importance.png)
+![Feature Importance Chart](screenshots/step%206%20feature_importance.png)
 
 | Feature | Importance |
 |---------|-----------|
@@ -113,20 +111,20 @@ Behavioural_Risk_Scoring_Model/
 
 ### Step 1 — Environment Setup
 
-Created an isolated virtual environment to avoid dependency conflicts and ensure reproducibility — best practice in all ML projects.
+Created an isolated virtual environment to avoid dependency conflicts and ensure reproducibility.
 
 - Verified Python 3.11
 - Installed: pandas, numpy, scikit-learn, matplotlib, joblib
 
-![Environment Setup](screenshots/step_1_venv_activated_in_terminal.png)
+![Environment Setup](screenshots/step%201%20venv%20activated%20in%20terminal.png)
 
-![Dependencies Verified](screenshots/step_2_check_pip__check_python__.png)
+![Dependencies Verified](screenshots/step%202%20check%20pip.%20check%20python%2C%20.png)
 
 ---
 
 ### Step 2 — Data Generation (`data_generation.py`)
 
-Generated 300 synthetic healthcare employee profiles simulating real-world insider behaviour. A rule-based risk formula was used to create labelled ground truth data that the model later learns to replicate.
+Generated 300 synthetic healthcare employee profiles simulating real-world insider behaviour. A rule-based risk formula was used to create labelled ground truth data.
 
 **Features created:**
 - Access_Count, Off_Hours_Access, Failed_Logins, File_Downloads, Stress_Level, Job_Role
@@ -141,11 +139,11 @@ Risk_Score = 0.4 * Failed_Logins
 
 Risk categorised into: **Low / Medium / High**
 
-Saved to: `data/raw/synthetic_insider_data.csv`
+![Data Generation Code](screenshots/step%203%20data%20generate%201.1.png)
 
-![Data Generation Code](screenshots/step_3_data_generate_1_1.png)
+![Data Generation Step 2](screenshots/step%203.%201.2.png)
 
-![Data Generation Result](screenshots/Step3_1_3result.png)
+![Data Generation Result](screenshots/Step3%201.3result.png)
 
 ---
 
@@ -156,13 +154,9 @@ Prepared data for model training through two key operations:
 1. **One-hot encoding** — Job_Role converted to: Role_Admin, Role_Doctor, Role_Nurse, Role_Technician, Role_Clerk
 2. **Normalisation** — MinMaxScaler scales all numeric features to range [0, 1]
 
-This ensures the model is not biased by feature scale and works correctly across all inputs.
+![Preprocessing Code](screenshots/Step%204%20-%20preprocessing%20code.png)
 
-Saved to: `data/processed/processed_insider_data.csv`
-
-![Preprocessing Code](screenshots/Step_4_-_preprocessing_code.png)
-
-![Preprocessing Result](screenshots/Step_4-_result_preprocessing_.png)
+![Preprocessing Result](screenshots/Step%204-%20result%20preprocessing%20.png)
 
 ---
 
@@ -172,57 +166,58 @@ Trained a Random Forest classifier on the processed dataset.
 
 **Steps:**
 1. Load processed data
-2. Split: Train 80% / Test 20% (random_state=42 for reproducibility)
+2. Split: Train 80% / Test 20%
 3. Encode labels: Low=0, Medium=1, High=2
 4. Train RandomForestClassifier
 5. Generate classification report and confusion matrix
-6. Save model: `results/random_forest_model.joblib`
-7. Save feature names: `results/feature_names.json`
+6. Save model and feature names
 
 **Why Random Forest?**
 - Ensemble of decision trees — reduces overfitting
 - Handles tabular data well
 - Provides built-in feature importance
 
-![Model Training Code](screenshots/step_5__model_training5_1.png)
+![Model Training Code](screenshots/step%205%20%20model%20training5.1.png)
 
-![Model Evaluation Code](screenshots/step_5_model_traing_5_2.png)
+![Model Evaluation Code](screenshots/step%205%20model%20traing%205.2.png)
 
-![Model Results](screenshots/step_5_result_5_3.png)
+![Model Results](screenshots/step%205.result%205.3.png)
 
 ---
 
 ### Step 5 — Model Evaluation (`evaluation.py`)
 
-A dedicated evaluation script reloads the saved model, regenerates predictions on the test set, and saves visualisation outputs. This ensures reproducibility and independent evaluation — important in real ML pipelines.
+A dedicated evaluation script reloads the saved model, regenerates predictions, and saves visualisation outputs.
 
 **Outputs saved:**
 - `results/confusion_matrix.png`
 - `results/feature_importance.png`
 
-![Evaluation Code](screenshots/step_6_6_1Evaluation_script_code.png)
+![Evaluation Code](screenshots/step%206.6.1Evaluation%20script%20code.png)
 
-![Evaluation Result](screenshots/step_6_3_evaluation_result.png)
+![Evaluation Result](screenshots/step%206.3%20evaluation%20result.png)
+
+![Confusion Matrix](screenshots/step%206%20confusion_matrix.png)
+
+![Evaluation Screenshot](screenshots/step%206%202nd%20ss%20evaluation%20.png)
 
 ---
 
 ### Step 6 — Feature Importance Analysis
 
-Random Forest calculates feature importance as each feature's contribution to decision splits across all trees. The chart confirms that security behavioural indicators (failed logins, file downloads, off-hours access) matter far more than job role — a finding consistent with real-world insider threat research.
+Random Forest calculates feature importance as each feature's contribution to decision splits. The chart confirms security behavioural indicators matter far more than job role.
 
-![Feature Importance Chart](screenshots/step_6_feature_importance.png)
+![Feature Importance](screenshots/step%206%20feature_importance.png)
 
 ---
 
 ### Step 7 — Streamlit Installation & Launch
 
-Streamlit installed and dashboard launched locally. The ML model is converted into a usable product accessible via web browser.
+Streamlit installed and dashboard launched locally.
 
-![Streamlit Install](screenshots/step_7_8_6_pip_install_streamlit.png)
+![Streamlit Install](screenshots/step%207%208.6%20pip%20install%20streamlit.png)
 
-![Streamlit Launch](screenshots/step_8_7_Streamlit_app.png)
-
-![App Running with URL](screenshots/app_8_6_result_with_url.png)
+![Streamlit Launch](screenshots/step%208.7%20Streamlit%20app.png)
 
 ---
 
@@ -230,44 +225,45 @@ Streamlit installed and dashboard launched locally. The ML model is converted in
 
 A three-tab interactive web application built for non-technical security analysts.
 
+![App Code Setup](screenshots/app.%20p%20y%208.0.png)
+
+![App Code Tab 1](screenshots/app%2C%20py%208.1.png)
+
+![App Code Tab 2](screenshots/app%2Cpy%208.2.png)
+
+![App Code Tab 3](screenshots/app.py%208.3.png)
+
+![App Code Tab 4](screenshots/app%2Cpy%208.4.png)
+
+![App Code Tab 5](screenshots/app%2Cpy%208.5.png)
+
+---
+
+### Step 9 — Live Dashboard
+
 **Tab 1 — Manual Input**
-Enter individual employee behaviour data and receive an instant risk prediction:
-- Access Count, Failed Login Attempts, Off-Hours Access, File Downloads
-- Stress Level (slider), Job Satisfaction (slider)
-- User Role and Department (dropdowns)
 
-![Dashboard Manual Input](screenshots/step_9_9_1-website_dashboard.png)
+Enter individual employee data and receive an instant risk prediction.
 
-![Manual Input Form](screenshots/9_2_manual_upload_dashboard.png)
+![Dashboard Manual Input](screenshots/step%209%209.1-website%20dashboard.png)
 
 **Tab 2 — Batch Upload**
-Upload a CSV file of multiple employees:
-- Download CSV template
-- Upload and validate data
-- Predict risk level for all rows simultaneously
-- Download predictions as CSV
 
-![Batch Upload](screenshots/9_3_upload_dashboard.png)
-
-![Batch Upload Sample](screenshots/9_4_upload_sample_1_valid_batch.png)
-
-![Predicted Risk Levels](screenshots/9_5_upload_risk_level.png)
+Upload a CSV of multiple employees and download predictions.
 
 **Tab 3 — Analytics**
-Visualise risk distribution across the uploaded workforce:
-- Bar chart: Predicted Risk Level Distribution
-- Pie chart: Risk Level Breakdown
-- Downloadable pie chart
 
-![Risk Analytics](screenshots/9_6_risk_analysis_bar_graph_.png)
+Visualise risk distribution across the workforce.
 
-**App Code:**
+![Risk Distribution Pie Chart](screenshots/sample%201%20risk_distribution-2.png%20pie%209.7.png)
 
-![App Code Tab Setup](screenshots/app__py_8_1.png)
+![Risk Distribution Chart](screenshots/sample%204%20risk_distribution-3.png)
 
-![App Code Manual Input](screenshots/app_py_8_2.png)
+**Validation Examples:**
 
-![App Code Analytics](screenshots/app_py_8_4.png)
+![Invalid Batch Upload](screenshots/sample%202%20-%20invalid%20batch%20upload%20-%20bad%20values.png)
+
+![Invalid Missing Columns](screenshots/sample%203%20.%20invalid%20missing%20columns.png)
 
 ---
 
@@ -321,20 +317,20 @@ joblib
 
 ## Limitations
 
-- The dataset is synthetic and may not fully capture the complexity and unpredictability of real-world insider behaviour
+- The dataset is synthetic and may not fully capture the complexity of real-world insider behaviour
 - The model shows lower recall for High-risk users, which is critical in security-sensitive environments
-- Feature relationships are based on a predefined risk formula, which may introduce bias and limit generalisation
-- The current system does not incorporate temporal or sequential user behaviour, which is often important in detecting insider threats
+- Feature relationships are based on a predefined risk formula, which may introduce bias
+- The system does not incorporate temporal or sequential user behaviour
 
 ---
 
 ## Future Work
 
-- Incorporate real-world behavioural and cybersecurity datasets to improve model realism and robustness
-- Apply advanced explainability techniques such as SHAP (SHapley Additive Explanations) to better interpret individual predictions
+- Incorporate real-world behavioural datasets to improve model realism and robustness
+- Apply SHAP (SHapley Additive Explanations) for better individual prediction interpretability
 - Enhance the model with time-series analysis to capture behavioural trends over time
-- Address class imbalance using techniques like SMOTE or class weighting to improve High-risk detection
-- Deploy the system as a scalable web service or API for integration into real-world healthcare security systems
+- Address class imbalance using SMOTE or class weighting to improve High-risk detection
+- Deploy as a scalable web service or API for integration into real-world healthcare security systems
 
 ---
 
